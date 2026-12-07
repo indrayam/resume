@@ -211,4 +211,8 @@ Presentation: "Enterprise Class Continuous Delivery"
 
 Presentation: ["Who Says Elephant Can't Dance? Securely Externalizing APIs @ Cisco"](https://www.slideshare.net/slideshow/who-says-elephant-cant-dance/13698356?utm_source=clipboard_share_button&utm_campaign=slideshare_make_sharing_viral_v2&utm_variation=variant&utm_medium=share) hosted by Ping Identity
 
+### Cisco Executive Briefing Center, 2016 - 2020
+
+Briefed Experian, Progressive, Lowe's, Sysco, Virtustream, Dell EMC, Samsung, and Paycom.
+
 
