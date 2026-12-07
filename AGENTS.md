@@ -10,7 +10,7 @@
 
 - Treat `references/resume.md` as the factual source for resume content. Do not invent, embellish, or silently alter career facts, dates, titles, metrics, or claims.
 - The HTML in `index.html` identifies `references/resume.md` as its content source. The downloadable DOCX and PDF in `output/` are separate representations; keep them consistent with `references/resume.md` when changing resume content, while respecting their format-specific layout.
-- The published DOCX is edited in place from the Word file and the PDF is exported from it by Microsoft Word; the scripts are in `tools/docx-update/` and `README.md` describes them. Do not run `build_resume_docx.py` to refresh `output/`: its hard-coded content dates from September 2026 and would overwrite the published DOCX with an older resume. If you run it for another reason, restore `output/docx/` afterwards.
+- The published DOCX is edited in place from the Word file and the PDF is exported from it by Microsoft Word; the scripts are in `tools/docx-update/` and `README.md` describes them.
 - Nothing in `output/` is regenerated automatically. Do not claim to have rebuilt an output you did not rebuild and render.
 - Preserve the site's existing visual design, responsive behavior, accessibility, working links, and shared navigation unless the request explicitly calls for a change.
 - Avoid unrelated dependencies, tooling, or redesigns. Do not overwrite original reference documents without an explicit request.

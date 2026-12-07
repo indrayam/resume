@@ -11,13 +11,12 @@ This repository contains the static resume site published at [resume.indrayam.co
 - `output/docx/anand-sharma-resume.docx` and `output/pdf/anand-sharma-resume.pdf` — the resume documents. The page links only the PDF; the DOCX is its Word source and stays reachable by direct URL. See "DOCX and PDF" below.
 - `output/docx/anand-sharma-resume-2page.docx`, `output/pdf/anand-sharma-resume-2page.pdf`, and the `-fed` pair — two 2-page resumes styled after the main DOCX (Montserrat, cyan accent), single column with no photo. Neither pair is linked from the site. The federal pair (VA and IRS applications) adds hours per week, supervisor, and citizenship and is not linked from the site. `tools/federal-resume/build.py` generates both DOCX files (`--short` for the 2-page version) and `tools/docx-update/export.sh` exports each PDF. Their content lives in the script, not in `references/resume.md`.
 - `references/` — not deployed. `resume-original.docx` and `.pdf` are the original Word resume; `headshot-version/` is the current resume with the original studio headshot instead of the website portrait (its README explains how to switch back); `resume-photo.jpg` is the website portrait used in the DOCX header.
-- `build_resume_docx.py` — the older DOCX generator. See below before running it.
 - `tools/docx-update/` — the scripts behind the current DOCX and PDF (not deployed). See below.
 - `images/` — site images: company logos, the dash background tile `blue-dash.gif`, the share image `og-resume.png`, the 404 illustration, and the architect-elevator image.
 - `favicon.ico`, `apple-touch-icon.png` — the icon shared by every indrayam.com site.
 - `robots.txt`, `sitemap.xml` — crawler files for this host.
 - `vercel.json` — the shared security headers, plus `Content-Type: application/pdf` and `Content-Disposition: inline` on the PDF.
-- `.vercelignore` — keeps `AGENTS.md`, `README.md`, `build_resume_docx.py`, `references/`, `tmp/`, `tools/`, `.env*`, and `.claude/` out of deployments.
+- `.vercelignore` — keeps `AGENTS.md`, `README.md`, `references/`, `tmp/`, `tools/`, `.env*`, and `.claude/` out of deployments.
 - `tmp/` — ignored scratch space (see `AGENTS.md`).
 
 ## DOCX and PDF
@@ -32,7 +31,6 @@ The HTML page, the DOCX, and the PDF are not generated from one source. When res
 
   `edit.py` and `move_overview.py` assert exact paragraph positions in the document version they were written for, so they record how the November edits were made rather than replay from scratch; copy and adapt them for the next round of edits. `italic.py` and `export.sh` work on any version. Always write to a copy and check the rendered pages before replacing `output/docx/`.
 - **PDF.** Exported from the DOCX by Microsoft Word, so it matches the DOCX exactly: `tools/docx-update/export.sh in.docx out.pdf` drives Word through AppleScript. Word needs the Montserrat fonts installed (they are in `~/Library/Fonts` on this Mac).
-- **`build_resume_docx.py` (older generator).** Builds a DOCX from text hard-coded in the script, which was last updated in September 2026. Its output does not match the published DOCX, and running it overwrites `output/docx/anand-sharma-resume.docx`. Use it only after bringing its content up to date, or restore the published file with `git checkout -- output/docx/` afterwards. It reads the header portrait from `references/resume-photo.jpg` and writes the circular crop to `tmp/`. Run it with `uv run --no-project --with python-docx --with pillow python build_resume_docx.py`.
 
 ## Working on the repository
 

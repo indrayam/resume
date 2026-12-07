@@ -11,22 +11,16 @@ Author URI: http://indrayam.com/
 /* Shared visual vocabulary with the main site. */
 :root {
 	--color-text: #333333;
-	--color-heading: #333333;
 	--color-content: #1f1f1d;
 	--color-muted: #808080;
-	--color-faint: #999999;
 	--color-link: #990000;
 	--color-accent: #e7651a;
 	--color-panel: #ffffff;
 	--color-panel-alt: #fcf7f4;
 	--color-border: #808080;
 	--color-border-light: #cccccc;
-	--color-quote-border: #ebd4c8;
-	--color-archive-border: #cbd5d8;
-	--color-archive-accent: #8fa6ad;
 	--font-site-body: "PT Serif", Georgia, "Times New Roman", serif;
 	--font-content: Newsreader, Georgia, "Times New Roman", serif;
-	--font-heading: Lora, Georgia, "Times New Roman", serif;
 	--font-ui: "Source Sans Pro", Arial, sans-serif;
 }
 
@@ -43,35 +37,9 @@ html {
 }
 
 img,
-svg,
-video,
-canvas {
+svg {
 	max-width: 100%;
 	height: auto;
-}
-
-iframe,
-object,
-embed {
-	max-width: 100%;
-}
-
-.post iframe,
-.post object,
-.post embed {
-	display: block;
-	width: 100%;
-}
-
-table {
-	max-width: 100%;
-	overflow-x: auto;
-}
-
-.post table {
-	display: block;
-	width: 100%;
-	overflow-x: auto;
 }
 
 pre,
@@ -88,12 +56,10 @@ body {
 	color: var(--color-text);
 	font-family: var(--font-site-body);
 	font-size: 17px;
-	background-image: url("./images/blue-dash.gif");
 	border-top: 10px solid var(--color-accent);
 }
 
 h1 {
-	font-family: var(--font-heading);
 	font-size: 2em;
 	font-weight: 900;
 	line-height: normal;
@@ -103,7 +69,6 @@ h1 {
 }
 
 h2 {
-	font-family: var(--font-heading);
 	font-size: 1.5em;
 	font-weight: 700;
 	line-height: normal;
@@ -113,11 +78,6 @@ h2 {
 	border-style: none none dashed none;
 	border-color: var(--color-border-light);
 	border-width: 0 0 1px 0;
-}
-
-h2 a {
-	color: var(--color-heading);
-	text-decoration: none;
 }
 
 h3 {
@@ -144,47 +104,6 @@ a {
 	text-decoration: underline;
 }
 
-blockquote {
-	font: normal 17px/1.6 var(--font-heading);
-	margin: 1.2em clamp(10px, 5vw, 45px) 1.4em;
-	border: 1px solid var(--color-quote-border);
-	border-left: 4px solid var(--color-accent);
-	padding: 12px 16px 10px 16px;
-	background-color: var(--color-panel-alt);
-}
-
-blockquote p {
-	margin: 0;
-}
-
-blockquote cite {
-	display: block;
-	margin-top: 10px;
-	font: italic 14px/1.5 var(--font-site-body);
-	color: #666666;
-	text-align: right;
-}
-
-blockquote cite a {
-	color: var(--color-link);
-}
-
-.archival-note {
-	font: italic 11pt Georgia, "Times New Roman", Times, serif;
-	line-height: 1.55;
-	text-align: left;
-	margin: 1.2em clamp(10px, 5vw, 45px) 1.4em;
-	border: 1px solid var(--color-archive-border);
-	border-left: 4px solid var(--color-archive-accent);
-	padding: 12px 16px 10px 16px;
-	background-color: #f4f7f7;
-	color: #59666a;
-}
-
-.archival-note p {
-	margin: 0;
-}
-
 pre {
 	font: normal 9pt courier, sans-serif;
 	margin-left: 10px; 
@@ -200,10 +119,8 @@ pre {
 /* Reusable content components */
 
 .post {
-	margin-top: 24pt;
 	margin-bottom: 10pt;
 	background-color: var(--color-panel);
-	border: 1px solid var(--color-border);
 	padding:15px;
 	width: calc(100% - 20px);
 	max-width: 760px;
@@ -228,16 +145,7 @@ pre {
 		max-width: none !important;
 		margin-left: 10px !important;
 		margin-right: 10px !important;
-	}
-
-	.post {
 		padding: 12px;
-	}
-
-	blockquote,
-	.archival-note {
-		margin-left: 0.5rem;
-		margin-right: 0.5rem;
 	}
 }
 
@@ -301,13 +209,6 @@ pre {
 .article-page {
 	clear: both;
 	padding: 20px;
-	font-family: var(--font-content);
-	font-size: 19.2px;
-	line-height: 1.5;
-	color: var(--color-content);
-}
-
-.error-page {
 	font-family: var(--font-content);
 	font-size: 19.2px;
 	line-height: 1.5;
@@ -440,10 +341,6 @@ pre {
 	text-transform: uppercase;
 }
 
-.resume-page > h2:first-child {
-	margin-top: 0;
-}
-
 .resume-page h3.resume-employer {
 	font-family: var(--font-ui);
 	font-weight: 900;
@@ -476,13 +373,6 @@ pre {
 	height: 2.15em;
 }
 
-.resume-brand-cisco img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-}
-
 .resume-brand-avaya {
 	width: 3.9em;
 	height: 1.45em;
@@ -498,9 +388,7 @@ pre {
 	height: 1.25em;
 }
 
-.resume-brand-avaya img,
-.resume-brand-lucent img,
-.resume-brand-asu img {
+.resume-brand-logo img {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -555,37 +443,9 @@ pre {
 	margin: 0.28em 0;
 }
 
-.resume-page .resume-list-tight li {
-	margin: 0.12em 0;
-}
-
-.resume-page .resume-note {
-	color: #666666;
-	font-size: 0.8em;
-	font-style: italic;
-}
-
-.resume-page .resume-skill-group {
-	margin: 0.9em 0;
-}
-
-.resume-page .resume-skill-group strong {
-	color: var(--color-accent);
-	font-family: var(--font-ui);
-	font-style: normal;
-	font-weight: 700;
-}
-
 @media screen and (max-width: 600px) {
 	body {
 		font-size: 16px;
-	}
-
-	blockquote,
-	.archival-note {
-		margin-left: 0;
-		margin-right: 0;
-		padding: 10px 12px;
 	}
 
 	.resume-page {
@@ -614,24 +474,15 @@ pre {
 	}
 }
 
-@media print {
-	.resume-page .resume-role {
-		page-break-inside: avoid;
-	}
-}
-
 /* Home-style chrome, matching The Daily Diff: white page, no box, centered site links, masthead heading. */
-body { background-image: none !important; background-color: #ffffff; }
+body { background-color: #ffffff; }
 .site-header { max-width: 760px; margin: 18px auto 14px; }
 .site-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
 .site-nav li { margin: 0; padding: 0; background: none; }
 .site-nav a { display: inline-block; padding: 4px 0; color: #111111; font-family: Fraunces, Georgia, "Times New Roman", serif; font-size: 1.05rem; font-weight: 300; line-height: 1.6; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 3px; text-underline-offset: 7px; transition: text-decoration-color 0.15s ease; }
 .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { text-decoration-color: #e7651a; }
 .site-nav a:focus-visible { outline: 2px solid #e7651a; outline-offset: 4px; }
-.post { border: none !important; margin-top: 0 !important; }
 .page-masthead { text-align: center; padding-bottom: 0.45rem; }
 .page-masthead-name { font-family: "Source Sans Pro", Arial, sans-serif; font-weight: 900; font-size: clamp(2.5rem, 5vw, 3.85rem); letter-spacing: 0; line-height: 1.02; color: #333333; margin: 0; padding: 0; border: 0; }
-.page-masthead-tagline { font-family: Newsreader, Georgia, "Times New Roman", serif; font-size: 0.92rem; letter-spacing: 0.02em; line-height: 1.6; color: #555555; margin: 0.15rem 0 0; }
 .page-masthead + * { margin-top: 1em; }
-.page-masthead-rule { height: 0; border: none; border-top: 4px double #808080; margin: 1.1rem 0 0.32rem; }
 @media screen and (max-width: 899px) { .site-header { max-width: none; margin-left: 10px; margin-right: 10px; } }
